@@ -25,18 +25,18 @@ Theo cách chia của spec-kit (`templates/tasks-template.md` của github/spec-
 - `[P]`: task nhỏ chạy song song được (khác file, không chờ kết quả của mục khác). Không có `[P]` là nối tiếp theo thứ tự viết. Phụ thuộc khác thứ tự thì ghi `(phụ thuộc T1.1)` cuối dòng.
 - Song song giữa task lớn ghi ở dòng `###`; giữa giai đoạn ghi ở bảng tổng quan.
 - Chỉ có một task lớn: bỏ cấp giai đoạn, giữ `### T1`.
-- Mục cũ dạng `- [ ] 1. <việc>` vẫn được hook đọc theo luật cũ (không kiểm bằng chứng). Kế hoạch mới dùng mã `T`.
+- Mục không có mã `T` (dạng `- [ ] 1. <việc>`) vẫn được hook đọc nhưng không bị kiểm bằng chứng sau PASS. Kế hoạch dùng mã `T`.
 
 ## Lập kế hoạch
 
 1. Copy `PLAN.template.md` (cùng thư mục skill này) thành `PLAN.md` ở gốc thư mục làm việc.
 2. Điền mục tiêu, phạm vi, bảng tổng quan (giai đoạn, task lớn, phụ thuộc, trạng thái). Chia task nhỏ đủ nhỏ để một lần giao việc (một agent hoặc một lượt) làm xong.
 3. Tiêu chí xong đo được: lệnh chạy ra gì, số khớp nguồn nào, người dùng duyệt gì. Không viết kiểu "làm tốt".
-4. Trình kế hoạch cho người dùng duyệt trước khi làm nếu có quyết định lớn (§3 CLAUDE.md).
+4. Có quyết định lớn (kiến trúc, công nghệ, phạm vi, đánh đổi) thì trình kế hoạch cho người dùng duyệt trước khi làm.
 
 ## Tách file
 
-Tách khi `PLAN.md` chạm 32.000 ký tự (ngưỡng "Báo" cho tài liệu của sefx-layout) hoặc có từ 2 giai đoạn:
+Tách khi `PLAN.md` chạm 32.000 ký tự hoặc có từ 2 giai đoạn:
 
 - Mỗi task lớn một file `plans/T<n>-<tên-ngắn>.md` (tên tiếng Anh, kebab-case), giữ nguyên các task nhỏ, đầu file một dòng trỏ về `PLAN.md`.
 - `PLAN.md` còn lại là chỉ mục: mục tiêu, phạm vi, bảng tổng quan với cột `File` liên kết tới từng file trong `plans/`.
@@ -51,7 +51,7 @@ Tách khi `PLAN.md` chạm 32.000 ký tự (ngưỡng "Báo" cho tài liệu c�
   - mã commit có trong repo git của thư mục làm việc.
   Kết quả chỉ có trong chat (số test đạt, người dùng duyệt) thì ghi ra file trong `refs/evidence/` rồi trỏ tới. Hook chỉ biết bằng chứng có tồn tại, không biết nó đúng: không ghi PASS khi chưa kiểm.
 - Thất bại: ghi `Kết quả: FAIL: <lý do>`, giữ `[ ]`, xử lý rồi kiểm lại.
-- Cần người dùng quyết (xác nhận theo §1 và §4, chọn hướng, thiếu thông tin): ghi `Kết quả: CHỜ NGƯỜI DÙNG: <câu hỏi>`, giữ `[ ]` và hỏi họ.
+- Cần người dùng quyết (quyết định lớn; xóa dữ liệu, push, publish, gửi tin nhắn hoặc việc khác cần người dùng xác nhận; chọn hướng; thiếu thông tin): ghi `Kết quả: CHỜ NGƯỜI DÙNG: <câu hỏi>`, giữ `[ ]` và hỏi họ.
 - Đang chờ agent hoặc lệnh chạy nền mà mục cần kết quả của nó: ghi `Kết quả: CHỜ AGENT NỀN: <việc đang chạy>`, giữ `[ ]`; có thông báo kết quả thì kiểm và đổi sang PASS hoặc FAIL. Không dùng khi không có việc nào thật sự đang chạy nền.
 - Hai dấu chờ trên là cách duy nhất để dừng khi còn mục mở mà không bị hook chặn.
 - Cập nhật cột trạng thái của bảng tổng quan khi một task lớn hoặc giai đoạn đổi trạng thái.
@@ -59,7 +59,7 @@ Tách khi `PLAN.md` chạm 32.000 ký tự (ngưỡng "Báo" cho tài liệu c�
 
 ## Mục hậu quả cao
 
-Với mục có hậu quả lớn (số liệu trình ra ngoài, sửa hàng loạt, gửi đi), ghi `Kiểm bởi: subagent` và giao subagent chỉ đọc đối chiếu độc lập trước khi ghi PASS. Agent chính kiểm kết luận trọng yếu rồi mới ghi. Plugin khác có thể đặt giá trị riêng cho `Kiểm bởi` và kiểm thêm (ví dụ coding-claude: `Kiểm bởi: verifier` phải trỏ tới báo cáo `run-verify`).
+Với mục có hậu quả lớn (số liệu trình ra ngoài, sửa hàng loạt, gửi đi), ghi `Kiểm bởi: subagent` và giao subagent chỉ đọc đối chiếu độc lập trước khi ghi PASS. Agent chính kiểm kết luận trọng yếu rồi mới ghi. Plugin khác có thể đặt giá trị riêng cho `Kiểm bởi` và kiểm thêm.
 
 ## Tắt tạm
 
