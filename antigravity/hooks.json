@@ -1,0 +1,21 @@
+{
+  "plan-tracker": {
+    "SessionStart": [
+      { "type": "command", "command": "python -I hooks/agy_adapter.py SessionStart plan_resume.py", "timeout": 30 }
+    ],
+    "PreToolUse": [
+      { "matcher": "write_file|edit_file|run_command",
+        "hooks": [{ "type": "command", "command": "python -I hooks/agy_adapter.py PreToolUse plan_track.py pre", "timeout": 30 }] }
+    ],
+    "PostToolUse": [
+      { "matcher": "write_file|edit_file|run_command",
+        "hooks": [{ "type": "command", "command": "python -I hooks/agy_adapter.py PostToolUse plan_track.py post", "timeout": 30 }] }
+    ],
+    "PreInvocation": [
+      { "type": "command", "command": "python -I hooks/agy_adapter.py PreInvocation plan_nudge.py", "timeout": 30 }
+    ],
+    "Stop": [
+      { "type": "command", "command": "python -I hooks/agy_adapter.py Stop plan_gate.py", "timeout": 30 }
+    ]
+  }
+}

@@ -17,6 +17,17 @@ Từ thư mục máy: `claude plugin marketplace add "<đường dẫn tới th�
 
 Đang dùng bản hook cũ khai trong `~/.claude/settings.json` (`plan_gate.py`, `plan_resume.py`, `plan_nudge.py`, `plan_track.py`): gỡ các khai báo đó sau khi cài plugin, nếu không mỗi hook chạy hai lần.
 
+## Antigravity (cấp user)
+
+Thư mục gốc này là nguồn duy nhất. Hook Claude chạy qua adapter `hooks/agy_adapter.py`; cấu hình riêng nằm ở `antigravity/` (`hooks.json`, `plugin.json`). Không sửa script `hooks/plan_*.py` cho riêng Antigravity.
+
+```powershell
+.\antigravity\install.ps1          # đồng bộ sang ~\.gemini\config\plugins\plan-tracker (chạy lại sau mỗi lần sửa)
+python antigravity\test_adapter.py # test adapter
+```
+
+Khác biệt: nhắc lập `PLAN.md` chạy ở `PreInvocation` (đếm lần gọi model, không phải lần gọi công cụ); `Stop` chỉ chặn khi lượt kết thúc bình thường. Chi tiết ánh xạ: docstring của `hooks/agy_adapter.py`.
+
 ## Hook
 
 | Sự kiện | Script | Việc |

@@ -1,0 +1,6 @@
+{
+  "name": "plan-tracker",
+  "displayName": "Plan Tracker",
+  "version": "1.0.0",
+  "description": "PLAN.md chia theo giai doan, task lon, task nho voi tieu chi xong do duoc va ket qua PASS/FAIL kem bang chung; hook nap lai ke hoach va chan ket thuc luot khi con muc chua dat."
+}
