@@ -1,0 +1,8 @@
+{
+  "name": "plan-tracker",
+  "version": "1.0.0",
+  "description": "PLAN.md split into phases, large tasks and small tasks, with measurable done criteria and PASS/FAIL evidence; hooks reload the plan at session start and block ending a turn while items are open or PASS lacks checkable evidence.",
+  "author": { "name": "namdongplus" },
+  "license": "MIT",
+  "keywords": ["planning", "plan", "tracking", "hooks", "claude-code-plugin"]
+}

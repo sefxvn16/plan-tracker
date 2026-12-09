@@ -1,0 +1,8 @@
+{
+  "name": "plan-tracker",
+  "owner": { "name": "namdongplus" },
+  "description": "plan-tracker: phased PLAN.md with hook-enforced PASS/FAIL tracking",
+  "plugins": [
+    { "name": "plan-tracker", "source": "./", "description": "Phased PLAN.md with hook-enforced PASS/FAIL tracking" }
+  ]
+}

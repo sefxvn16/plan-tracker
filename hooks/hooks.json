@@ -1,0 +1,19 @@
+{
+  "hooks": {
+    "SessionStart": [
+      { "hooks": [{ "type": "command", "command": "python -I \"${CLAUDE_PLUGIN_ROOT}/hooks/plan_resume.py\"", "timeout": 30 }] }
+    ],
+    "PreToolUse": [
+      { "matcher": "Edit|Write|MultiEdit|Bash",
+        "hooks": [{ "type": "command", "command": "python -I \"${CLAUDE_PLUGIN_ROOT}/hooks/plan_track.py\" pre", "timeout": 30 }] }
+    ],
+    "PostToolUse": [
+      { "matcher": "Edit|Write|MultiEdit|Bash",
+        "hooks": [{ "type": "command", "command": "python -I \"${CLAUDE_PLUGIN_ROOT}/hooks/plan_track.py\" post", "timeout": 30 }] },
+      { "hooks": [{ "type": "command", "command": "python -I \"${CLAUDE_PLUGIN_ROOT}/hooks/plan_nudge.py\"", "timeout": 30 }] }
+    ],
+    "Stop": [
+      { "hooks": [{ "type": "command", "command": "python -I \"${CLAUDE_PLUGIN_ROOT}/hooks/plan_gate.py\"", "timeout": 30 }] }
+    ]
+  }
+}
