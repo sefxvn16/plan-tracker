@@ -1,5 +1,7 @@
 """Test adapter Antigravity: python antigravity/test_adapter.py (chạy từ bất kỳ đâu)."""
-import json, os, shutil, subprocess, tempfile
+import json, os, shutil, subprocess, sys, tempfile
+
+sys.stdout.reconfigure(encoding="utf-8")  # pipe trên Windows mặc định cp1252, không in được tiếng Việt
 
 P = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))  # gốc plan-tracker (có hooks/)
 state = tempfile.mkdtemp()
